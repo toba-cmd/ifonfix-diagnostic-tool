@@ -1,0 +1,35 @@
+{
+  "name": "ifonfix-service-tool",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc && npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.ifonfix.servicetool",
+    "productName": "IfonFix Service Tool",
+    "files": [
+      "dist/**/*",
+      "src/index.html"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
